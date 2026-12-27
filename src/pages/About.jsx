@@ -45,20 +45,30 @@ const VALUES = [
 export default function About() {
   return (
     <div>
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
+      <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center">
         <span className="inline-block px-4 py-1.5 rounded-full bg-purple-50 text-purple-600 text-sm font-medium mb-6">
-          About StemWorks
+          About Me
         </span>
-        <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-6">
-          Making Science Accessible to Everyone
-        </h1>
-        <p className="text-lg text-slate-500 leading-relaxed">
-          StemWorks is a free library of hands-on science experiments built to spark curiosity in kids and
-          teens alike. Every experiment comes with clear materials, step-by-step instructions, real
-          scientific explanations, and safety guidance — so families and educators can explore science
-          together with confidence. Prefer a ready-to-go kit? Experiment kits with pre-measured materials
-          are also available for purchase online.
-        </p>
+        <h1 className="text-4xl sm:text-5xl font-bold text-slate-900 mb-2">The STEM Works</h1>
+        <p className="text-slate-500 mb-10">Concepts for the curious mind</p>
+        <div className="space-y-5 text-lg text-slate-600 leading-relaxed">
+          <p>
+            {"Are you a young explorer with a burning curiosity for the mysteries of science? Look no further! Join me (Avyay Sharma), your fellow high schooler and science enthusiast, on an incredible journey through the fascinating world of scientific concepts."}
+          </p>
+          <p>
+            {"I, just like you, had countless questions growing up. I couldn't help but wonder how and why things worked the way they did. Through trial and error, I discovered the best way to understand complex ideas. I am excited to share this knowledge and insights in a booklet for young minds like yours."}
+          </p>
+          <p>
+            {"I have selected various topics to capture your imagination and stimulate your thirst for knowledge. Each concept is explained in a way that is easy to understand and fun to explore."}
+          </p>
+          <p>
+            {"But I don't want to stop there! I want to hear from you. I encourage you to share your thoughts and suggest new concepts you'd like to learn about. This booklet is just the beginning of a lifelong journey of discovery and learning."}
+          </p>
+          <p>
+            {"So, grab your magnifying glass, put on your thinking cap, and get ready to unlock the universe's secrets. Remember, keep exploring and never stop asking \"why\" and \"how\" things work. The world is full of wonders waiting to be discovered, and you have the power to unravel its mysteries!"}
+          </p>
+          <p className="font-semibold text-slate-900">Avyay Sharma</p>
+        </div>
       </section>
 
       <section className="bg-slate-50 py-20">
