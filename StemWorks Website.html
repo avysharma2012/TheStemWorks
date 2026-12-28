@@ -308,21 +308,21 @@
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
             <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-stem-orangeDark font-bold text-xs uppercase tracking-wider mb-2">Order Checkout</span>
-            <h3 id="checkout-modal-title" class="font-playful text-2xl font-bold text-slate-900">Complete Your Kit Order</h3>
+            <h3 id="checkout-modal-title" class="font-playful text-2xl font-bold text-slate-900">Checkout Preview (Demo)</h3>
+            <p class="mt-2 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-medium">Online ordering is not open yet. No order is placed and nothing is sent, so please do not enter real details. To ask about a kit, email avyayrsharma@gmail.com.</p>
             <div id="checkout-summary" class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-1.5"></div>
             <form id="checkout-form" class="mt-5 space-y-3.5">
                 <input type="text" id="co-name" required placeholder="Parent or Educator Full Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
                 <input type="email" id="co-email" required placeholder="Receipt Email (e.g. parent@example.com)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
                 <input type="text" id="co-address" required placeholder="Shipping Address, City, State, ZIP" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
-                <div class="grid grid-cols-2 gap-3">
-                    <input type="text" id="co-card" required inputmode="numeric" placeholder="Card Last 4 / Demo (4242)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                <div class="grid grid-cols-1 gap-3">
                     <select id="co-delivery" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
                         <option value="Standard Shipping">Standard Shipping</option>
                         <option value="Local Outreach Pickup">Local Outreach Pickup</option>
                     </select>
                 </div>
                 <button type="submit" class="w-full bg-stem-orange hover:bg-stem-orangeDark text-white font-bold py-3.5 rounded-2xl btn-orange-glow cursor-pointer">
-                    Place Order
+                    Preview Order (Demo)
                 </button>
             </form>
             <div id="checkout-receipt" class="hidden mt-5 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm space-y-2"></div>
@@ -339,7 +339,7 @@
             </button>
             <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-stem-tealDark font-bold text-xs uppercase tracking-wider mb-2">R&amp;D Waitlist</span>
             <h3 id="notify-modal-title" class="font-playful text-2xl font-bold text-slate-900">Get Release Alerts</h3>
-            <p class="text-sm text-slate-600 mt-1">We will email you when <strong id="notify-kit-name" class="text-slate-900">this kit</strong> launches at $15.00.</p>
+            <p class="text-sm text-slate-600 mt-1"><strong id="notify-kit-name" class="text-slate-900">This kit</strong> will launch at $15.00. Online sign-up is not set up yet.</p>
             <form id="notify-form" class="mt-5 space-y-3.5">
                 <input type="email" required placeholder="parent-or-teacher@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
                 <button type="submit" class="w-full bg-slate-900 hover:bg-stem-orange text-white font-bold py-3.5 rounded-2xl transition-colors cursor-pointer">
@@ -347,7 +347,7 @@
                 </button>
             </form>
             <div id="notify-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold text-center">
-                You are on the waitlist.
+                Your email was not saved. To join the waitlist, email avyayrsharma@gmail.com.
             </div>
         </div>
     </div>
@@ -1232,7 +1232,7 @@
                                 <span class="inline-block px-4 py-1 rounded-full bg-stem-orange/20 text-stem-orange font-bold text-xs uppercase tracking-wider">About Me · Founder</span>
                                 <h1 class="font-playful text-4xl sm:text-5xl font-bold">Avyay Sharma (Avy)</h1>
                                 <p class="text-slate-300 leading-relaxed">
-                                    Sixth-grade science enthusiast, author of the Density book and booklets, and founder of <strong>The STEM Works</strong>.
+                                    High school science enthusiast, author of the Density book and booklets, and founder of <strong>The STEM Works</strong>.
                                 </p>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
                                     <div class="p-4 rounded-2xl bg-slate-800 border border-stem-teal/40">
@@ -1625,12 +1625,12 @@
             renderCart();
             checkoutForm.classList.add('hidden');
             checkoutReceipt.innerHTML = `
-                <p class="font-bold text-base">Order Confirmed — ${orderId}</p>
-                <p>Thank you, <strong>${buyer}</strong>. Receipt details prepared for <strong>${email}</strong> (${delivery}).</p>
+                <p class="font-bold text-base">Demo complete: no order was placed</p>
+                <p>Nothing was sent or saved. To ask about a kit, email <strong>avyayrsharma@gmail.com</strong>.</p>
                 <p class="font-mono text-xs">Total: $${total.toFixed(2)}</p>
             `;
             checkoutReceipt.classList.remove('hidden');
-            showToast(`Order ${orderId} confirmed`);
+            showToast('Demo only: no order placed');
         });
 
         // Notify Modal Controls
@@ -1657,7 +1657,7 @@
             e.preventDefault();
             notifyForm.classList.add('hidden');
             notifySuccess.classList.remove('hidden');
-            setTimeout(closeNotifyModal, 2000);
+            setTimeout(closeNotifyModal, 6000);
         });
         notifyModal.addEventListener('click', (e) => {
             if (e.target === notifyModal) closeNotifyModal();

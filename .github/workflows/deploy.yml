@@ -19,17 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-          cache: npm
-      - run: npm ci
-      - run: npm run build
-      # Lets page links such as /about work after a refresh
-      - run: cp dist/index.html dist/404.html
+      # The website is the single file "StemWorks Website.html"
+      - run: |
+          mkdir site
+          cp "StemWorks Website.html" site/index.html
+          cp "StemWorks Website.html" site/404.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: site
 
   deploy:
     needs: build
