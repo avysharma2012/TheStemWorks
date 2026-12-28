@@ -15,46 +15,88 @@
     .button { display: inline-block; margin-top: 24px; background: #7c3aed; color: white; padding: 12px 24px; border-radius: 30px; text-decoration: none; }
     section { max-width: 960px; margin: 0 auto; padding: 48px 24px; }
     h2 { margin-bottom: 20px; }
+    #about p { margin-bottom: 16px; }
     .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
     .card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 20px; }
     footer { text-align: center; padding: 24px; background: #0f172a; color: #94a3b8; }
+    nav a.current { color: #7c3aed; font-weight: 700; }
+    .js .page { display: none; }
+    .js .page.show { display: block; }
+    .card p { margin-top: 10px; }
   </style>
 </head>
 <body>
   <nav>
     <strong>🧪 StemWorks</strong>
-    <div><a href="#experiments">Experiments</a><a href="#about">About</a></div>
+    <div><a href="#home">Home</a><a href="#experiments">Experiments</a><a href="#book">Book</a><a href="#about">About</a></div>
   </nav>
 
-  <header>
+  <header id="home" class="page">
     <h1>Science made hands-on</h1>
     <p>Easy experiments for curious kids and teens.</p>
     <a class="button" href="#experiments">See experiments</a>
   </header>
 
-  <section id="experiments">
+  <section id="experiments" class="page">
     <h2>Experiments</h2>
     <div class="cards">
       <div class="card">
-        <h3>🌋 Baking Soda Volcano</h3>
-        <p>Put 2 tablespoons of baking soda in a bottle on a tray, then pour in half a cup of vinegar. Wear goggles.</p>
+        <h3>🧲 Magnetism</h3>
+        <p><strong>Make a compass.</strong> Stroke a sewing needle with one end of a magnet 30 times in the same direction. Rest it on a slice of cork floating in water and watch it turn to point north and south.</p>
+        <p><strong>Why it works:</strong> The magnet lines up tiny magnetic regions inside the needle, so the needle lines up with Earth's magnetic field.</p>
+        <p><strong>Safety:</strong> An adult should handle the needle. Keep small magnets away from young children.</p>
       </div>
       <div class="card">
-        <h3>🎈 Static Water Bender</h3>
-        <p>Rub a balloon on your hair and hold it near a thin stream of tap water. Watch the water bend.</p>
+        <h3>⚖️ Density</h3>
+        <p><strong>Floating egg.</strong> Put an egg in a glass of plain water and watch it sink. Then stir salt into a second glass of warm water, a spoonful at a time, until the egg floats.</p>
+        <p><strong>Why it works:</strong> Salt makes the water denser. The egg floats once the water is denser than the egg.</p>
+        <p><strong>Safety:</strong> Wash your hands after touching raw egg.</p>
       </div>
       <div class="card">
-        <h3>🌱 Bean Sprout Jar</h3>
-        <p>Tuck bean seeds between a damp paper towel and a glass jar. Keep it moist and watch roots grow.</p>
+        <h3>💧 Hydraulics</h3>
+        <p><strong>Syringe lift.</strong> Join two needle-free plastic syringes with a short, snug tube filled with water. Push one plunger and watch the other move.</p>
+        <p><strong>Why it works:</strong> Water barely compresses, so a push on one end travels through it to the other end.</p>
+        <p><strong>Safety:</strong> Use syringes without needles and never point them at anyone's face.</p>
+      </div>
+      <div class="card">
+        <h3>⚙️ Gears</h3>
+        <p><strong>Bottle cap gears.</strong> Pin bottle caps to cardboard with a rubber band wrapped around each so their edges press together. Turn one and watch the next.</p>
+        <p><strong>Why it works:</strong> Touching gears turn in opposite directions. A smaller wheel turns faster than a bigger one driving it.</p>
+        <p><strong>Safety:</strong> An adult should make the pin holes and cover any sharp points.</p>
       </div>
     </div>
   </section>
 
-  <section id="about">
-    <h2>About</h2>
-    <p>StemWorks shares simple science activities for families. An adult should supervise young children.</p>
+  <section id="book" class="page">
+    <h2>Book</h2>
+    <p>A booklet of science concepts for young minds, explained in a way that is easy to understand and fun to explore.</p>
+    <p><em>Coming soon.</em></p>
+  </section>
+
+  <section id="about" class="page">
+    <h2>About Me</h2>
+    <p>Are you a young explorer with a burning curiosity for the mysteries of science? Look no further! Join me (Avyay Sharma), your fellow high schooler and science enthusiast, on an incredible journey through the fascinating world of scientific concepts.</p>
+    <p>I, just like you, had countless questions growing up. I couldn't help but wonder how and why things worked the way they did. Through trial and error, I discovered the best way to understand complex ideas. I am excited to share this knowledge and insights in a booklet for young minds like yours.</p>
+    <p>I have selected various topics to capture your imagination and stimulate your thirst for knowledge. Each concept is explained in a way that is easy to understand and fun to explore.</p>
+    <p>But I don't want to stop there! I want to hear from you. I encourage you to share your thoughts and suggest new concepts you'd like to learn about. This booklet is just the beginning of a lifelong journey of discovery and learning.</p>
+    <p>So, grab your magnifying glass, put on your thinking cap, and get ready to unlock the universe's secrets. Remember, keep exploring and never stop asking "why" and "how" things work. The world is full of wonders waiting to be discovered, and you have the power to unravel its mysteries!</p>
+    <p><strong>Avyay Sharma</strong></p>
   </section>
 
   <footer>© StemWorks</footer>
+  <script>
+    // Show one page at a time, based on the link that was clicked
+    document.documentElement.classList.add("js");
+    function showPage() {
+      var id = location.hash.slice(1);
+      if (!document.querySelector(".page#" + CSS.escape(id || "home"))) id = "home";
+      id = id || "home";
+      document.querySelectorAll(".page").forEach(function (p) { p.classList.toggle("show", p.id === id); });
+      document.querySelectorAll("nav a").forEach(function (a) { a.classList.toggle("current", a.hash === "#" + id); });
+      window.scrollTo(0, 0);
+    }
+    window.addEventListener("hashchange", showPage);
+    showPage();
+  </script>
 </body>
 </html>
