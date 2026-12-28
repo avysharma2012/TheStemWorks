@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The STEM Works — Concepts for the Curious Mind</title>
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Inter (body), Oswald (condensed logo), Fredoka (playful headings) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700;800&family=Oswald:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        stem: {
+                            orange: '#FF8C42',
+                            orangeLight: '#FFA552',
+                            orangeDark: '#E67328',
+                            teal: '#56E3D6',
+                            tealDark: '#2CB5A8',
+                            navy: '#0F172A',
+                            slateBg: '#F8FAFC'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        condensed: ['Oswald', 'sans-serif'],
+                        playful: ['Fredoka', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* Neon Orange Lightbulb Glow */
+        .bulb-glow {
+            filter: drop-shadow(0 0 8px rgba(255, 140, 66, 0.72)) drop-shadow(0 0 18px rgba(255, 140, 66, 0.35));
+        }
+
+        .btn-orange-glow {
+            box-shadow: 0 4px 18px rgba(255, 140, 66, 0.35);
+            transition: all 0.25s ease;
+        }
+        .btn-orange-glow:hover {
+            box-shadow: 0 8px 28px rgba(255, 140, 66, 0.58);
+            transform: translateY(-2px);
+        }
+
+        /* Subtle SVG Diagram Animations */
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        @keyframes spinReverse {
+            from { transform: rotate(360deg); }
+            to { transform: rotate(0deg); }
+        }
+        @keyframes dashFlow {
+            to { stroke-dashoffset: -24; }
+        }
+        @keyframes floatY {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .animate-orbit-slow {
+            transform-origin: center;
+            animation: spinSlow 18s linear infinite;
+        }
+        .animate-orbit-reverse {
+            transform-origin: center;
+            animation: spinReverse 14s linear infinite;
+        }
+        .animate-flux {
+            stroke-dasharray: 5 4;
+            animation: dashFlow 2.2s linear infinite;
+        }
+        .animate-bob {
+            animation: floatY 3.8s ease-in-out infinite;
+        }
+
+        /* 3D Book Cover Mockup */
+        .book-3d-wrapper {
+            perspective: 1200px;
+        }
+        .book-3d {
+            transform: rotateY(-18deg) rotateX(6deg);
+            transform-style: preserve-3d;
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: -18px 24px 36px rgba(15, 23, 42, 0.35);
+        }
+        .book-3d-wrapper:hover .book-3d {
+            transform: rotateY(-6deg) rotateX(2deg) translateY(-6px);
+        }
+        .book-spine {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 30px;
+            height: 100%;
+            background: linear-gradient(90deg, #0b1221 0%, #1e293b 60%, #0f172a 100%);
+            transform: rotateY(-90deg) translateX(-15px);
+            transform-origin: left;
+            border-radius: 4px 0 0 4px;
+        }
+
+        /* Blueprint Dot Grid Background */
+        .bg-dot-pattern {
+            background-image: radial-gradient(rgba(86, 227, 214, 0.28) 1.4px, transparent 1.4px);
+            background-size: 26px 26px;
+        }
+
+        /* Active Nav Route Styling */
+        .nav-link.is-active {
+            color: #E67328;
+            position: relative;
+        }
+        .nav-link.is-active::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: -6px;
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #FF8C42, #56E3D6);
+        }
+    </style>
+</head>
+<body class="bg-white text-slate-800 antialiased overflow-x-hidden min-h-screen flex flex-col">
+
+    <!-- =====================================================
+         STICKY NAVIGATION BAR
+    ====================================================== -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+
+                <!-- Brand Logo -->
+                <a href="#/" class="flex items-center gap-3 group focus:outline-none">
+                    <div class="w-11 h-11 flex items-center justify-center shrink-0">
+                        <svg class="w-10 h-10 bulb-glow transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                            <line x1="32" y1="4" x2="32" y2="10" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="12" y1="12" x2="16.5" y2="16.5" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="52" y1="12" x2="47.5" y2="16.5" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="4" y1="30" x2="10" y2="30" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="60" y1="30" x2="54" y2="30" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="12" y1="46" x2="16" y2="42" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="52" y1="46" x2="48" y2="42" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M22 42C22 38.5 18 35.5 18 29C18 21.268 24.268 15 32 15C39.732 15 46 21.268 46 29C46 35.5 42 38.5 42 42H22Z" stroke="#FF8C42" stroke-width="3.2" stroke-linejoin="round" fill="#FFF7ED"/>
+                            <path d="M36 22C39 23.5 40.5 26 40.5 29" stroke="#FFA552" stroke-width="2.4" stroke-linecap="round"/>
+                            <rect x="23" y="45" width="18" height="4.5" rx="2.25" stroke="#FF8C42" stroke-width="2.8" fill="white"/>
+                            <path d="M25.5 53C25.5 55.7614 28.4101 58 32 58C35.5899 58 38.5 55.7614 38.5 53" stroke="#FF8C42" stroke-width="2.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col leading-none">
+                        <span class="font-condensed text-2xl sm:text-[26px] font-bold tracking-wider text-stem-tealDark">THE STEM WORKS</span>
+                        <span class="text-[10px] sm:text-[11px] font-medium text-slate-600 tracking-wide mt-0.5">concepts for the curious mind</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Multi-Page Navigation -->
+                <nav class="hidden md:flex items-center gap-6 font-semibold text-sm text-slate-600" aria-label="Primary Navigation">
+                    <a href="#/" data-route="/" class="nav-link hover:text-stem-orange transition-colors">Home</a>
+                    <a href="#/books" data-route="/books" class="nav-link hover:text-stem-orange transition-colors">Books</a>
+                    <a href="#/shop" data-route="/shop" class="nav-link hover:text-stem-orange transition-colors">Shop</a>
+                    <a href="#/booklets" data-route="/booklets" class="nav-link hover:text-stem-orange transition-colors">Booklets</a>
+                    <a href="#/outreach" data-route="/outreach" class="nav-link hover:text-stem-orange transition-colors">Outreach</a>
+                    <a href="#/founder" data-route="/founder" class="nav-link hover:text-stem-orange transition-colors">About Me</a>
+                    <a href="#/about" data-route="/about" class="nav-link hover:text-stem-orange transition-colors">Mission</a>
+                </nav>
+
+                <!-- Cart Button & Mobile Menu Toggle -->
+                <div class="flex items-center gap-3">
+                    <button type="button" id="open-cart-btn" class="relative inline-flex items-center gap-2 bg-slate-900 hover:bg-stem-orange text-white font-semibold text-sm px-4 py-2.5 rounded-full transition-colors cursor-pointer" aria-label="Open shopping cart">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Cart</span>
+                        <span id="cart-count-badge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-stem-teal text-slate-900 rounded-full">0</span>
+                    </button>
+
+                    <button type="button" id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-slate-100 focus:outline-none cursor-pointer" aria-label="Toggle navigation menu" aria-expanded="false">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-1.5 shadow-lg">
+            <a href="#/" data-route="/" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">Home</a>
+            <a href="#/books" data-route="/books" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">Books (New Release)</a>
+            <a href="#/shop" data-route="/shop" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">Shop Kits ($15)</a>
+            <a href="#/booklets" data-route="/booklets" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">Booklets Reader</a>
+            <a href="#/outreach" data-route="/outreach" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">Outreach</a>
+            <a href="#/founder" data-route="/founder" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">About Me (Avyay)</a>
+            <a href="#/about" data-route="/about" class="mobile-link block px-4 py-2.5 rounded-xl font-semibold text-slate-700 hover:bg-orange-50 hover:text-stem-orange">Mission &amp; Brand</a>
+        </div>
+    </header>
+
+    <!-- =====================================================
+         DYNAMIC ROUTE VIEWPORT
+    ====================================================== -->
+    <main id="app-view" class="flex-1"></main>
+
+    <!-- =====================================================
+         DARK NAVY FOOTER
+    ====================================================== -->
+    <footer class="bg-stem-navy text-slate-300 pt-16 pb-10 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-800">
+
+                <div class="md:col-span-5">
+                    <a href="#/" class="flex items-center gap-3 w-fit">
+                        <svg class="w-10 h-10 bulb-glow" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                            <line x1="32" y1="4" x2="32" y2="10" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="12" y1="12" x2="16.5" y2="16.5" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="52" y1="12" x2="47.5" y2="16.5" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="4" y1="30" x2="10" y2="30" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <line x1="60" y1="30" x2="54" y2="30" stroke="#FF8C42" stroke-width="3" stroke-linecap="round"/>
+                            <path d="M22 42C22 38.5 18 35.5 18 29C18 21.268 24.268 15 32 15C39.732 15 46 21.268 46 29C46 35.5 42 38.5 42 42H22Z" stroke="#FFFFFF" stroke-width="3" fill="rgba(255,140,66,0.12)"/>
+                            <rect x="23" y="45" width="18" height="4.5" rx="2.25" stroke="#FFFFFF" stroke-width="2.6"/>
+                            <path d="M25.5 53C25.5 55.7614 28.4101 58 32 58C35.5899 58 38.5 55.7614 38.5 53" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                        <div>
+                            <p class="font-condensed text-2xl font-bold tracking-wider text-stem-teal">THE STEM WORKS</p>
+                            <p class="text-xs text-slate-400">concepts for the curious mind</p>
+                        </div>
+                    </a>
+                    <p class="mt-4 text-sm text-slate-400 max-w-sm leading-relaxed">
+                        Hands-on $15 science kits, interactive concept booklets, Audible audio learning, and community outreach founded by Avyay Sharma.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Pages</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#/" class="hover:text-stem-teal transition-colors">Home</a></li>
+                        <li><a href="#/books" class="hover:text-stem-teal transition-colors">Books (New Release)</a></li>
+                        <li><a href="#/shop" class="hover:text-stem-teal transition-colors">Shop Kits ($15)</a></li>
+                        <li><a href="#/booklets" class="hover:text-stem-teal transition-colors">Booklets Reader</a></li>
+                        <li><a href="#/outreach" class="hover:text-stem-teal transition-colors">Outreach</a></li>
+                        <li><a href="#/founder" class="hover:text-stem-teal transition-colors">About Me</a></li>
+                        <li><a href="#/about" class="hover:text-stem-teal transition-colors">Mission</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4">
+                    <h4 class="text-white font-bold text-sm uppercase tracking-wider mb-4">Direct Contact</h4>
+                    <p class="text-sm text-slate-400 mb-3">Questions about bulk school kits, workshops, or booklets?</p>
+                    <div class="space-y-1.5 text-sm">
+                        <p><span class="text-slate-500">Email:</span> <a href="mailto:avyayrsharma@gmail.com" class="text-stem-teal hover:underline">avyayrsharma@gmail.com</a></p>
+                        <p><span class="text-slate-500">Phone:</span> <a href="tel:5084928100" class="text-white hover:text-stem-orange transition-colors">508-492-8100</a></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 The STEM Works. All rights reserved.</p>
+                <p>Concepts for the curious mind — Founded by Avyay Sharma.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- =====================================================
+         SLIDE-OUT SHOPPING CART DRAWER
+    ====================================================== -->
+    <div id="cart-backdrop" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden transition-opacity"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col" aria-label="Shopping Cart Drawer">
+        <div class="flex items-center justify-between px-6 py-5 border-b border-slate-100">
+            <h3 class="font-playful text-xl font-bold text-slate-900">Your Science Cart</h3>
+            <button type="button" id="close-cart-btn" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 hover:text-slate-900 cursor-pointer" aria-label="Close cart">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto px-6 py-5 space-y-4"></div>
+
+        <div class="border-t border-slate-100 p-6 bg-slate-50">
+            <div class="flex items-center justify-between mb-4">
+                <span class="font-semibold text-slate-600">Subtotal ($15.00 / kit)</span>
+                <span id="cart-subtotal" class="font-bold text-2xl text-slate-900">$0.00</span>
+            </div>
+            <button type="button" id="checkout-btn" class="w-full bg-stem-orange hover:bg-stem-orangeDark text-white font-bold py-4 rounded-2xl btn-orange-glow cursor-pointer">
+                Proceed to Checkout
+            </button>
+            <div id="checkout-banner" class="hidden mt-3 p-3 rounded-xl bg-teal-50 border border-teal-200 text-teal-900 text-xs font-medium text-center">
+                Add at least one $15.00 kit to open checkout.
+            </div>
+        </div>
+    </aside>
+
+    <!-- =====================================================
+         WORKING CHECKOUT MODAL (RECEIPT & ORDER FLOW)
+    ====================================================== -->
+    <div id="checkout-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-7 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+            <button type="button" id="close-checkout-btn" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="Close checkout">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <span class="inline-block px-3 py-1 rounded-full bg-orange-50 text-stem-orangeDark font-bold text-xs uppercase tracking-wider mb-2">Order Checkout</span>
+            <h3 id="checkout-modal-title" class="font-playful text-2xl font-bold text-slate-900">Complete Your Kit Order</h3>
+            <div id="checkout-summary" class="mt-4 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-sm space-y-1.5"></div>
+            <form id="checkout-form" class="mt-5 space-y-3.5">
+                <input type="text" id="co-name" required placeholder="Parent or Educator Full Name" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                <input type="email" id="co-email" required placeholder="Receipt Email (e.g. parent@example.com)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                <input type="text" id="co-address" required placeholder="Shipping Address, City, State, ZIP" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                <div class="grid grid-cols-2 gap-3">
+                    <input type="text" id="co-card" required inputmode="numeric" placeholder="Card Last 4 / Demo (4242)" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm">
+                    <select id="co-delivery" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
+                        <option value="Standard Shipping">Standard Shipping</option>
+                        <option value="Local Outreach Pickup">Local Outreach Pickup</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-stem-orange hover:bg-stem-orangeDark text-white font-bold py-3.5 rounded-2xl btn-orange-glow cursor-pointer">
+                    Place Order
+                </button>
+            </form>
+            <div id="checkout-receipt" class="hidden mt-5 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-950 text-sm space-y-2"></div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         NOTIFY ME MODAL (COMING SOON KITS)
+    ====================================================== -->
+    <div id="notify-modal" class="fixed inset-0 bg-slate-900/65 backdrop-blur-sm z-50 hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="notify-modal-title">
+        <div class="bg-white rounded-3xl max-w-md w-full p-7 shadow-2xl relative">
+            <button type="button" id="close-notify-btn" onclick="closeNotifyModal()" class="absolute top-4 right-4 p-2 rounded-xl text-slate-400 hover:text-slate-700 hover:bg-slate-100 cursor-pointer" aria-label="Close notification modal">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+            </button>
+            <span class="inline-block px-3 py-1 rounded-full bg-teal-50 text-stem-tealDark font-bold text-xs uppercase tracking-wider mb-2">R&amp;D Waitlist</span>
+            <h3 id="notify-modal-title" class="font-playful text-2xl font-bold text-slate-900">Get Release Alerts</h3>
+            <p class="text-sm text-slate-600 mt-1">We will email you when <strong id="notify-kit-name" class="text-slate-900">this kit</strong> launches at $15.00.</p>
+            <form id="notify-form" class="mt-5 space-y-3.5">
+                <input type="email" required placeholder="parent-or-teacher@example.com" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm">
+                <button type="submit" class="w-full bg-slate-900 hover:bg-stem-orange text-white font-bold py-3.5 rounded-2xl transition-colors cursor-pointer">
+                    Notify Me
+                </button>
+            </form>
+            <div id="notify-success" class="hidden mt-5 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm font-semibold text-center">
+                You are on the waitlist.
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         TOAST NOTIFICATION
+    ====================================================== -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-slate-900 text-white px-5 py-3 rounded-full shadow-2xl text-sm font-semibold z-50 opacity-0 pointer-events-none transition-all duration-300 flex items-center gap-2 border border-slate-700">
+        <span class="w-2 h-2 rounded-full bg-stem-teal"></span>
+        <span id="toast-msg">Added to cart</span>
+    </div>
+
+    <!-- =====================================================
+         APPLICATION DATA, SVG DIAGRAMS & MULTI-PAGE ROUTER
+    ====================================================== -->
+    <script>
+        const KIT_PRICE = 15.00;
+        // Replace with your live Amazon book URL when ready:
+        const AMAZON_BOOK_URL = 'https://www.amazon.com/';
+        const CART_STORAGE_KEY = 'stem_works_cart_v1';
+
+        function loadSavedCart() {
+            try {
+                const raw = localStorage.getItem(CART_STORAGE_KEY);
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (_) {
+                return [];
+            }
+        }
+
+        function saveCart() {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+            } catch (_) {}
+        }
+
+        const state = {
+            route: '/',
+            cart: loadSavedCart(),
+            booklet: 'density',
+            bookletChapter: 0,
+            densityObject: 'cork',
+            densityFluid: 'water',
+            magnetPairing: 'attract',
+            magnetGap: 45
+        };
+
+        // Upgraded interactive lab state (updates strictly in-place, never triggers renderRoute)
+        state.densityObject = 'cork';
+        state.densityFluid = 'water';
+        state.densityDropNonce = 0;
+        state.magnetMode = 'dipole'; // 'dipole' | 'repel' | 'dual'
+        state.magnetStrength = 72; // 20..100
+        state.showFilings = true;
+        state.showPulse = true;
+        state.probe = { x: 240, y: 66 };
+        state.ringLaunchNonce = 0;
+
+        const densityObjects = {
+            cork: { label: 'Cork / Ping Pong', density: 0.24, mass: 6, vol: 25, fill: '#D97706', accent: '#FDE68A', shape: 'cylinder' },
+            ice: { label: 'Ice Cube', density: 0.92, mass: 23, vol: 25, fill: '#7DD3FC', accent: '#E0F2FE', shape: 'cube' },
+            aluminum: { label: 'Aluminum Block', density: 2.70, mass: 67.5, vol: 25, fill: '#CBD5E1', accent: '#F8FAFC', shape: 'cube' },
+            iron_bolt: { label: 'Steel Bolt', density: 7.87, mass: 196.8, vol: 25, fill: '#64748B', accent: '#E2E8F0', shape: 'bolt' }
+        };
+
+        // 4 realistic graduated-cylinder layers matching the Density booklet tower
+        const densityFluids = {
+            oil: { label: 'Vegetable Oil', density: 0.92, top: 38, height: 48, color: '#FACC15', dark: '#CA8A04', ml: '0–100 mL' },
+            water: { label: 'Water', density: 1.00, top: 86, height: 54, color: '#38BDF8', dark: '#0284C7', ml: '100–200 mL' },
+            soap: { label: 'Dish Soap', density: 1.06, top: 140, height: 54, color: '#2DD4BF', dark: '#0D9488', ml: '200–300 mL' },
+            honey: { label: 'Honey / Syrup', density: 1.42, top: 194, height: 62, color: '#EA580C', dark: '#9A3412', ml: '300–400 mL' }
+        };
+
+        const towerLayers = [
+            { key: 'oil', label: 'Oil', d: 0.92, y: 38, h: 48, color: '#FACC15' },
+            { key: 'water', label: 'Water', d: 1.00, y: 86, h: 54, color: '#38BDF8' },
+            { key: 'soap', label: 'Soap', d: 1.06, y: 140, h: 54, color: '#2DD4BF' },
+            { key: 'honey', label: 'Honey', d: 1.42, y: 194, h: 62, color: '#EA580C' }
+        ];
+
+        function computeBuoyancySvg() {
+            const objKey = densityObjects[state.densityObject] ? state.densityObject : 'cork';
+            const fluidKey = densityFluids[state.densityFluid] ? state.densityFluid : 'water';
+            const obj = densityObjects[objKey];
+            const fluid = densityFluids[fluidKey];
+
+            const ratio = obj.density / fluid.density;
+            const floats = ratio < 0.98;
+            const suspended = ratio >= 0.98 && ratio <= 1.04;
+
+            // Compute resting y inside the 4-layer graduated cylinder (y: 38..256)
+            let restY = 232;
+            let statusText = 'SINKS TO BASE';
+            let statusColor = '#FB7185';
+            let submergedPct = 100;
+
+            if (floats) {
+                const layer = towerLayers.find(l => obj.density <= l.d + 0.04) || towerLayers[0];
+                const frac = Math.max(0.18, Math.min(0.85, obj.density / layer.d));
+                restY = layer.y + layer.h * frac - 12;
+                submergedPct = Math.round(frac * 100);
+                statusText = `FLOATS IN ${layer.label.toUpperCase()}`;
+                statusColor = '#56E3D6';
+            } else if (suspended) {
+                restY = fluid.top + fluid.height * 0.5 - 12;
+                submergedPct = 65;
+                statusText = `SUSPENDED IN ${fluid.label.toUpperCase()}`;
+                statusColor = '#FACC15';
+            } else {
+                const sinkLayer = towerLayers.find(l => obj.density <= l.d) || towerLayers[towerLayers.length - 1];
+                restY = Math.min(234, sinkLayer.y + sinkLayer.h - 24);
+                submergedPct = 100;
+                statusText = `SINKS PAST ${fluid.label.toUpperCase()}`;
+                statusColor = '#FF8C42';
+            }
+
+            const dispMl = (obj.vol * (submergedPct / 100)).toFixed(1);
+            const ticks = [60, 100, 140, 180, 220, 250].map((y, idx) => `
+                <line x1="112" y1="${y}" x2="128" y2="${y}" stroke="#E2E8F0" stroke-opacity="0.7" stroke-width="1.5"/>
+                <text x="106" y="${y + 3}" text-anchor="end" fill="#94A3B8" font-size="9" font-family="monospace">${(idx + 1) * 70}</text>
+            `).join('');
+
+            return `
+                <div class="space-y-3">
+                    <svg class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800" viewBox="0 0 360 278" fill="none" aria-label="4-Layer Density Tower Lab">
+                        ${ticks}
+                        <rect x="112" y="26" width="136" height="236" rx="12" fill="#0F172A" stroke="#475569" stroke-width="2.5"/>
+                        ${towerLayers.map(layer => {
+                            const highlight = layer.key === fluidKey ? 'stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.65"' : '';
+                            return `
+                                <rect x="115" y="${layer.y}" width="130" height="${layer.h}" fill="${layer.color}" fill-opacity="0.76" ${highlight}/>
+                                <path d="M115 ${layer.y} Q180 ${layer.y + 6} 245 ${layer.y}" stroke="#FFFFFF" stroke-opacity="0.35" stroke-width="1.2" fill="none"/>
+                                <text x="256" y="${layer.y + layer.h / 2 + 4}" fill="#CBD5E1" font-size="10" font-family="monospace">${layer.label} (${layer.d})</text>
+                            `;
+                        }).join('')}
+                        <circle cx="150" cy="222" r="2.5" fill="#FFF7ED" fill-opacity="0.5" class="animate-bob"/>
+                        <circle cx="212" cy="168" r="2" fill="#FFF7ED" fill-opacity="0.45" class="animate-bob"/>
+                        <circle cx="195" cy="112" r="2.5" fill="#FFF7ED" fill-opacity="0.4" class="animate-bob"/>
+                        <g data-drop-nonce="${state.densityDropNonce}" style="transform: translateY(${restY - 120}px); transition: transform 700ms cubic-bezier(0.22, 1.25, 0.36, 1);">
+                            <rect x="156" y="108" width="48" height="24" rx="7" fill="${obj.fill}" stroke="${obj.accent}" stroke-width="2"/>
+                            <text x="180" y="124" text-anchor="middle" fill="#0F172A" font-size="9" font-weight="bold">${obj.density}</text>
+                        </g>
+                        <rect x="118" y="30" width="12" height="228" rx="6" fill="#FFFFFF" fill-opacity="0.08"/>
+                        <text x="180" y="273" text-anchor="middle" fill="${statusColor}" font-size="10" font-family="monospace" font-weight="bold">${statusText}</text>
+                    </svg>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
+                        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2 py-1.5">
+                            <span class="text-slate-400 block">RATIO</span>
+                            <span class="text-white font-bold">${ratio.toFixed(2)}x</span>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2 py-1.5">
+                            <span class="text-slate-400 block">SUBMERGED</span>
+                            <span class="text-stem-teal font-bold">${submergedPct}%</span>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2 py-1.5">
+                            <span class="text-slate-400 block">DISPLACED</span>
+                            <span class="text-stem-orange font-bold">${dispMl} mL</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const kitsCatalog = [
+            {
+                id: 'magnetism',
+                name: 'Magnetism Explorer Kit',
+                price: KIT_PRICE,
+                status: 'Available Now',
+                diagram: 'magnetism',
+                summary: 'Bar and horseshoe magnets, compass probe, iron-filing viewer, and levitation rail cards for hands-on field experiments.',
+                outcome: 'Ages 8+ · Includes 13-page concept booklet & safety guide.'
+            },
+            {
+                id: 'density',
+                name: 'Density Discovery Lab',
+                price: KIT_PRICE,
+                status: 'Available Now',
+                diagram: 'density',
+                summary: 'Graduated cylinder, multi-material test blocks, mass/volume worksheet, and tower-layering reference cards.',
+                outcome: 'Ages 8+ · Pairs with the New Release Density book & Audible edition.'
+            },
+            {
+                id: 'gears',
+                name: 'Gears & Torque Kit',
+                price: KIT_PRICE,
+                status: 'Coming Soon (R&D)',
+                diagram: 'gears',
+                summary: 'Interlocking gear ratios, mechanical advantage challenges, and 3D-printed carrier plates in active prototyping.',
+                outcome: 'Waitlist open · No Optics kit in current lineup.'
+            },
+            {
+                id: 'airfoil',
+                name: 'Airfoil & Lift Lab',
+                price: KIT_PRICE,
+                status: 'Coming Soon (R&D)',
+                diagram: 'airfoil',
+                summary: 'Cambered wing profiles, angle-of-attack cards, and airflow testing hardware currently under student evaluation.',
+                outcome: 'Waitlist open · Future classroom & fair edition.'
+            }
+        ];
+
+        const bookletsData = {
+            density: {
+                title: 'Density Concept Booklet',
+                subtitle: 'Mass, volume, displacement, and multi-layer fluid columns',
+                disclaimer: 'Perform liquid-tower pours with adult supervision; never pour hot liquids into plastic cylinders.',
+                diagramKey: 'density',
+                chapters: [
+                    {
+                        code: '01',
+                        title: 'Mass vs. Volume',
+                        summary: 'Density compares how much matter (mass) is packed into a given space (volume), written as D = m / V.',
+                        bullets: [
+                            'Equal volumes do not guarantee equal masses.',
+                            'Steel bolts outweigh cork cylinders of similar size.',
+                            'Units are typically g/cm^3 or g/mL.'
+                        ]
+                    },
+                    {
+                        code: '02',
+                        title: 'Graduated Tower Layers',
+                        summary: 'Immiscible liquids with different densities stack in order from least dense at the top to densest at the bottom.',
+                        bullets: [
+                            'Vegetable Oil (0.92) floats above Water (1.00).',
+                            'Dish Soap (1.06) settles beneath Water.',
+                            'Honey (1.42) anchors the base of the column.'
+                        ]
+                    },
+                    {
+                        code: '03',
+                        title: 'Buoyancy & Displacement',
+                        summary: 'Objects displace fluid equal to their submerged volume; if displaced weight exceeds object weight, they float.',
+                        bullets: [
+                            'Predict layer settlement before dropping each sample.',
+                            'Record meniscus readings at eye level.'
+                        ]
+                    }
+                ]
+            },
+            magnetism: {
+                title: 'Magnetism Concept Booklet',
+                subtitle: 'Poles, flux lines, repulsion rails, and compass mapping',
+                disclaimer: 'Keep strong magnets away from pacemakers, credit cards, and young children who might swallow small parts.',
+                diagramKey: 'magnetism',
+                chapters: [
+                    {
+                        code: '01',
+                        title: 'North & South Domains',
+                        summary: 'Aligned magnetic domains give permanent magnets directional poles that attract opposites and repel likes.',
+                        bullets: [
+                            'Cutting a magnet creates two smaller dipoles.',
+                            'Opposite poles pull; like poles push apart.'
+                        ]
+                    },
+                    {
+                        code: '02',
+                        title: 'Mapping Invisible Fields',
+                        summary: 'Compasses and iron filings reveal closed flux loops running from North to South outside the magnet.',
+                        bullets: [
+                            'Closer spacing indicates stronger flux density.',
+                            'Move the probe in a grid to spot neutral zones.'
+                        ]
+                    },
+                    {
+                        code: '03',
+                        title: 'Magnetic Levitation Rails',
+                        summary: 'Opposing rails create upward restoring forces capable of suspending lightweight rings.',
+                        bullets: [
+                            'Side guides keep rings aligned over the track.',
+                            'Compare rail spacing against ring mass.'
+                        ]
+                    }
+                ]
+            }
+        };
+
+        const diagrams = {
+            heroLab: `
+                <svg class="w-full h-auto" viewBox="0 0 420 180" fill="none" aria-label="The STEM Works Book, Kit and Field Overview">
+                    <rect x="14" y="16" width="392" height="148" rx="18" fill="#020617" stroke="#1E293B"/>
+                    <path d="M44 128 C78 46, 152 46, 186 128" stroke="#56E3D6" stroke-width="2.4" class="animate-flux"/>
+                    <path d="M234 52 C268 134, 342 134, 376 52" stroke="#FF8C42" stroke-width="2.4" class="animate-flux"/>
+                    <rect x="52" y="84" width="46" height="18" rx="4" fill="#38BDF8"/>
+                    <text x="75" y="97" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="bold">N</text>
+                    <rect x="122" y="84" width="46" height="18" rx="4" fill="#FF8C42"/>
+                    <text x="145" y="97" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="bold">S</text>
+                    <rect x="266" y="42" width="88" height="22" rx="4" fill="#FACC15" fill-opacity="0.85"/>
+                    <rect x="266" y="64" width="88" height="24" rx="4" fill="#38BDF8" fill-opacity="0.85"/>
+                    <rect x="266" y="88" width="88" height="24" rx="4" fill="#2DD4BF" fill-opacity="0.85"/>
+                    <rect x="266" y="112" width="88" height="30" rx="4" fill="#EA580C" fill-opacity="0.9"/>
+                    <text x="210" y="156" text-anchor="middle" fill="#94A3B8" font-size="10" font-family="monospace">FLUX MAPPING · GRADUATED DENSITY TOWERS · $15 KITS</text>
+                </svg>
+            `,
+            magnetism: `
+                <svg class="w-full max-w-[260px] h-auto" viewBox="0 0 260 120" fill="none" aria-label="Magnetism Kit Diagram">
+                    <path d="M58 24H94V74C94 84 102 92 112 92H148C158 92 166 84 166 74V24H202V74C202 103 178 126 148 126H112C82 126 58 103 58 74V24Z" transform="translate(0 -14) scale(1 0.85)" fill="#FF8C42"/>
+                    <rect x="58" y="18" width="36" height="16" fill="#38BDF8"/>
+                    <rect x="166" y="18" width="36" height="16" fill="#E2E8F0"/>
+                    <path d="M40 58 C60 12, 200 12, 220 58" stroke="#56E3D6" stroke-width="2" class="animate-flux"/>
+                </svg>
+            `,
+            density: `
+                <svg class="w-full max-w-[260px] h-auto" viewBox="0 0 260 120" fill="none" aria-label="Density Kit Diagram">
+                    <rect x="92" y="14" width="76" height="94" rx="8" stroke="#E2E8F0" stroke-width="2.5"/>
+                    <rect x="94" y="18" width="72" height="20" fill="#FACC15" fill-opacity="0.85"/>
+                    <rect x="94" y="38" width="72" height="22" fill="#38BDF8" fill-opacity="0.85"/>
+                    <rect x="94" y="60" width="72" height="22" fill="#2DD4BF" fill-opacity="0.85"/>
+                    <rect x="94" y="82" width="72" height="24" fill="#EA580C" fill-opacity="0.9"/>
+                </svg>
+            `,
+            gears: `
+                <svg class="w-full max-w-[260px] h-auto" viewBox="0 0 260 120" fill="none" aria-label="Gears R&D Diagram">
+                    <circle cx="96" cy="62" r="28" stroke="#56E3D6" stroke-width="6" stroke-dasharray="10 6" class="animate-orbit-slow"/>
+                    <circle cx="164" cy="62" r="22" stroke="#FF8C42" stroke-width="6" stroke-dasharray="9 6" class="animate-orbit-reverse"/>
+                </svg>
+            `,
+            airfoil: `
+                <svg class="w-full max-w-[260px] h-auto" viewBox="0 0 260 120" fill="none" aria-label="Airfoil R&D Diagram">
+                    <path d="M44 68 C86 30, 174 34, 218 64 C182 78, 92 78, 44 68 Z" fill="#38BDF8" fill-opacity="0.3" stroke="#56E3D6" stroke-width="2.5"/>
+                    <path d="M32 34 H228" stroke="#FF8C42" stroke-width="1.8" class="animate-flux"/>
+                    <path d="M32 96 H228" stroke="#94A3B8" stroke-width="1.6" class="animate-flux"/>
+                </svg>
+            `
+        };
+
+        function renderBooksShowcase() {
+            return `
+                <div class="rounded-[2rem] bg-slate-900 text-white p-7 sm:p-10 border border-slate-800 shadow-2xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                    <div class="lg:col-span-4 flex justify-center book-3d-wrapper">
+                        <div class="relative book-3d w-52 h-72 rounded-r-2xl bg-gradient-to-br from-slate-800 via-slate-900 to-black border border-stem-teal/40 p-5 flex flex-col justify-between">
+                            <div class="book-spine"></div>
+                            <div>
+                                <span class="text-[10px] font-mono uppercase tracking-widest text-stem-teal">New Release</span>
+                                <h2 class="font-playful text-3xl font-bold text-white mt-2">Density</h2>
+                                <p class="text-xs text-slate-300 mt-1">Concepts for the Curious Mind</p>
+                            </div>
+                            <div class="space-y-1.5">
+                                <div class="h-2 rounded-full bg-yellow-400/80"></div>
+                                <div class="h-2 rounded-full bg-sky-400/80"></div>
+                                <div class="h-2 rounded-full bg-teal-400/80"></div>
+                                <div class="h-2 rounded-full bg-orange-500/90"></div>
+                                <p class="text-[10px] font-mono text-slate-400 pt-1">By Avyay Sharma</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-8 space-y-4 text-center lg:text-left">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-stem-orange/20 text-stem-orange font-bold text-xs uppercase tracking-wider">New Release · Book &amp; Audible</span>
+                        <h1 class="font-playful text-3xl sm:text-5xl font-bold leading-tight">Density: Concepts for the Curious Mind</h1>
+                        <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
+                            Our flagship book release—now joined by an Audible listening edition—breaks down mass, volume, buoyancy, and layered columns without textbook overload.
+                        </p>
+                        <div class="flex flex-wrap justify-center lg:justify-start gap-3 pt-2">
+                            <a href="${AMAZON_BOOK_URL}" target="_blank" rel="noopener noreferrer" class="bg-stem-orange hover:bg-stem-orangeDark text-white font-bold px-6 py-3.5 rounded-2xl btn-orange-glow">Buy on Amazon</a>
+                            <a href="#/books" class="bg-slate-800 hover:bg-slate-700 text-stem-teal border border-stem-teal/40 font-bold px-6 py-3.5 rounded-2xl">Audible &amp; Book Hub</a>
+                            <a href="#/booklets" class="bg-white/10 hover:bg-white/20 text-white font-bold px-5 py-3.5 rounded-2xl">Free Booklet Reader</a>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function computeMagnetFieldSample(px, py) {
+            const mode = state.magnetMode;
+            const strength = state.magnetStrength / 100;
+            const poles = mode === 'repel'
+                ? [
+                    { x: 122, y: 112, q: 1 },
+                    { x: 238, y: 112, q: 1 }
+                ]
+                : mode === 'dual'
+                    ? [
+                        { x: 96, y: 112, q: 1 },
+                        { x: 180, y: 112, q: -1 },
+                        { x: 264, y: 112, q: 1 }
+                    ]
+                    : [
+                        { x: 122, y: 112, q: 1 },
+                        { x: 238, y: 112, q: -1 }
+                    ];
+
+            let bx = 0;
+            let by = 0;
+            for (const p of poles) {
+                const dx = px - p.x;
+                const dy = py - p.y;
+                const r2 = Math.max(900, dx * dx + dy * dy);
+                const r = Math.sqrt(r2);
+                const factor = (p.q * strength * 4200) / (r2 * r);
+                bx += dx * factor;
+                by += dy * factor;
+            }
+            const mag = Math.hypot(bx, by);
+            const angleDeg = Math.round((Math.atan2(by, bx) * 180) / Math.PI);
+            const forceScore = Math.min(100, Math.round(mag * 160));
+            return { bx, by, mag, angleDeg, forceScore };
+        }
+
+        function computeMagnetLabSvg() {
+            const mode = state.magnetMode;
+            const px = Math.max(24, Math.min(336, state.probe.x));
+            const py = Math.max(22, Math.min(196, state.probe.y));
+            const sample = computeMagnetFieldSample(px, py);
+
+            const ringGap = mode === 'repel'
+                ? Math.max(12, Math.round((state.magnetStrength / 100) * 34))
+                : 6;
+            const ringY = mode === 'repel' ? 88 - ringGap : 102;
+            const modeLabel = mode === 'repel'
+                ? 'REPULSION RAIL LEVITATION'
+                : mode === 'dual'
+                    ? 'ALTERNATING DUAL ARRAY'
+                    : 'DIPOLE FLUX MAPPING';
+            const accent = mode === 'repel' ? '#FF8C42' : '#56E3D6';
+
+            // Iron-filing vector grid
+            let filingsSvg = '';
+            if (state.showFilings) {
+                const cols = [42, 86, 130, 174, 218, 262, 306, 336];
+                const rows = [34, 68, 156, 186];
+                const parts = [];
+                for (const x of cols) {
+                    for (const y of rows) {
+                        const s = computeMagnetFieldSample(x, y);
+                        const deg = (Math.atan2(s.by, s.bx) * 180) / Math.PI;
+                        const len = Math.min(13, 5 + s.mag * 18);
+                        parts.push(`<line x1="${-len / 2}" y1="0" x2="${len / 2}" y2="0" stroke="#94A3B8" stroke-opacity="0.72" stroke-width="1.6" stroke-linecap="round" transform="translate(${x} ${y}) rotate(${deg.toFixed(1)})"/>`);
+                    }
+                }
+                filingsSvg = parts.join('');
+            }
+
+            const pulseSvg = state.showPulse
+                ? `
+                    <path d="M122 104 C122 36, 238 36, 238 104" stroke="${accent}" stroke-width="1.7" class="animate-flux"/>
+                    <path d="M122 120 C122 188, 238 188, 238 120" stroke="${accent}" stroke-width="1.7" class="animate-flux"/>
+                    <path d="M84 112 C94 54, 156 54, 180 112" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.4" class="animate-flux"/>
+                    <path d="M180 112 C204 170, 266 170, 276 112" stroke="#FFA552" stroke-opacity="0.65" stroke-width="1.4" class="animate-flux"/>
+                `
+                : `
+                    <path d="M122 104 C122 36, 238 36, 238 104" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5"/>
+                    <path d="M122 120 C122 188, 238 188, 238 120" stroke="${accent}" stroke-opacity="0.55" stroke-width="1.5"/>
+                `;
+
+            const polesSvg = mode === 'repel'
+                ? `
+                    <rect x="88" y="102" width="68" height="24" rx="4" fill="#38BDF8"/>
+                    <text x="122" y="118" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="bold">N RAIL</text>
+                    <rect x="204" y="102" width="68" height="24" rx="4" fill="#38BDF8"/>
+                    <text x="238" y="118" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="bold">N RAIL</text>
+                    <g data-launch-nonce="${state.ringLaunchNonce}" style="transform: translateY(${ringY - 88}px); transition: transform 600ms cubic-bezier(0.22, 1.35, 0.36, 1);">
+                        <ellipse cx="180" cy="88" rx="46" ry="9" stroke="#FF8C42" stroke-width="5" fill="none"/>
+                        <text x="180" y="74" text-anchor="middle" fill="#FDE68A" font-size="9" font-family="monospace">LEVITATING RING +${ringGap}mm</text>
+                    </g>
+                `
+                : mode === 'dual'
+                    ? `
+                        <rect x="72" y="102" width="52" height="24" rx="4" fill="#38BDF8"/><text x="98" y="118" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="bold">N</text>
+                        <rect x="154" y="102" width="52" height="24" rx="4" fill="#FF8C42"/><text x="180" y="118" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="bold">S</text>
+                        <rect x="236" y="102" width="52" height="24" rx="4" fill="#38BDF8"/><text x="262" y="118" text-anchor="middle" fill="#0F172A" font-size="10" font-weight="bold">N</text>
+                    `
+                    : `
+                        <rect x="88" y="102" width="68" height="24" rx="4" fill="#38BDF8"/><text x="122" y="118" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="bold">NORTH</text>
+                        <rect x="204" y="102" width="68" height="24" rx="4" fill="#FF8C42"/><text x="238" y="118" text-anchor="middle" fill="#0F172A" font-size="11" font-weight="bold">SOUTH</text>
+                    `;
+
+            return `
+                <div class="space-y-3">
+                    <svg id="magnet-mapper-svg"
+                         onpointerdown="handleMagnetPointer(event)"
+                         onpointermove="if (event.buttons === 1) handleMagnetPointer(event)"
+                         class="w-full h-auto rounded-xl bg-slate-950 border border-slate-800 cursor-crosshair touch-none select-none"
+                         viewBox="0 0 360 218"
+                         fill="none"
+                         aria-label="Interactive Magnetic Field Mapper and Rail Launcher">
+                        ${filingsSvg}
+                        ${pulseSvg}
+                        ${polesSvg}
+
+                        <!-- Draggable Flux Probe / Compass -->
+                        <g transform="translate(${px}, ${py})">
+                            <circle cx="0" cy="0" r="19" fill="#0F172A" fill-opacity="0.92" stroke="${accent}" stroke-width="2.2"/>
+                            <g transform="rotate(${sample.angleDeg})">
+                                <polygon points="13,0 -8,-5 -4,0 -8,5" fill="#FF8C42"/>
+                                <line x1="-11" y1="0" x2="11" y2="0" stroke="#56E3D6" stroke-width="1.6"/>
+                            </g>
+                            <circle cx="0" cy="0" r="2.5" fill="#FFFFFF"/>
+                        </g>
+
+                        <text x="180" y="210" text-anchor="middle" fill="${accent}" font-size="10" font-family="monospace" font-weight="bold">
+                            ${modeLabel} · CLICK OR DRAG PROBE
+                        </text>
+                    </svg>
+                    <div class="grid grid-cols-3 gap-2 text-center text-[11px] font-mono">
+                        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2 py-1.5">
+                            <span class="text-slate-400 block">PROBE ANGLE</span>
+                            <span class="text-white font-bold">${sample.angleDeg} deg</span>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2 py-1.5">
+                            <span class="text-slate-400 block">FLUX FORCE</span>
+                            <span class="text-stem-teal font-bold">${sample.forceScore}%</span>
+                        </div>
+                        <div class="rounded-xl bg-slate-900/90 border border-slate-800 px-2 py-1.5">
+                            <span class="text-slate-400 block">STRENGTH</span>
+                            <span class="text-stem-orange font-bold">${state.magnetStrength}%</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function renderAwardsStrip() {
+            return `
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                    <div class="rounded-3xl bg-slate-900 text-white border border-stem-orange/40 p-6 flex items-center gap-4">
+                        <svg class="w-12 h-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <circle cx="24" cy="24" r="20" fill="#FF8C42" fill-opacity="0.18" stroke="#FF8C42" stroke-width="2.5"/>
+                            <path d="M24 12L27.5 19.5L35.5 20.6L29.7 26.2L31.1 34.2L24 30.4L16.9 34.2L18.3 26.2L12.5 20.6L20.5 19.5L24 12Z" fill="#FF8C42"/>
+                        </svg>
+                        <div>
+                            <p class="text-[11px] font-mono uppercase tracking-wider text-stem-orange">Waltham Business Fair</p>
+                            <h3 class="font-playful text-xl font-bold">Overall Winner</h3>
+                            <p class="text-xs text-slate-400 mt-1">Recognized for hands-on kits, booklets &amp; live demos.</p>
+                        </div>
+                    </div>
+                    <div class="rounded-3xl bg-slate-900 text-white border border-stem-teal/40 p-6 flex items-center gap-4">
+                        <svg class="w-12 h-12 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+                            <circle cx="24" cy="24" r="20" fill="#56E3D6" fill-opacity="0.18" stroke="#56E3D6" stroke-width="2.5"/>
+                            <path d="M15 31L22 24L27 29L35 18" stroke="#56E3D6" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <div>
+                            <p class="text-[11px] font-mono uppercase tracking-wider text-stem-teal">Waltham Business Fair</p>
+                            <h3 class="font-playful text-xl font-bold">Highest Business Potential</h3>
+                            <p class="text-xs text-slate-400 mt-1">$15 kits, fair bundles &amp; book/Audible expansion.</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        const pages = {
+            '/': () => `
+                <section class="relative overflow-hidden bg-gradient-to-b from-white via-stem-slateBg to-white bg-dot-pattern pt-10 pb-16">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                        ${renderBooksShowcase()}
+                        ${renderAwardsStrip()}
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-4">
+                            <div class="lg:col-span-6 text-center lg:text-left">
+                                <h1 class="font-playful text-4xl sm:text-5xl font-bold text-slate-900 leading-tight">
+                                    Learn Beyond the Box. <span class="text-transparent bg-clip-text bg-gradient-to-r from-stem-orange to-stem-tealDark">Test Real Physics.</span>
+                                </h1>
+                                <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+                                    Books, $15.00 science kits, free-to-read booklets, and school outreach designed for kids and parents together.
+                                </p>
+                                <div class="mt-6 flex flex-wrap justify-center lg:justify-start gap-3">
+                                    <a href="#/shop" class="bg-slate-900 hover:bg-stem-orange text-white font-bold px-6 py-3.5 rounded-2xl transition-colors">Shop $15 Kits</a>
+                                    <a href="#/outreach" class="bg-white hover:bg-teal-50 text-stem-tealDark border-2 border-stem-teal font-bold px-6 py-3.5 rounded-2xl transition-colors">Book Outreach</a>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-6 rounded-3xl bg-slate-900 border border-slate-800 p-5 shadow-xl">
+                                ${diagrams.heroLab}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="py-16 bg-stem-slateBg border-t border-slate-100">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-stem-orangeDark">Interactive Kit Tasters</span>
+                            <h2 class="font-playful text-3xl font-bold text-slate-900 mt-1">Animated Buoyancy &amp; Magnetic Field Labs</h2>
+                        </div>
+                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-playful text-2xl font-bold text-stem-teal">Density Tower Taster</h3>
+                                    <span class="text-xs font-mono text-slate-400">$15.00 KIT</span>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div>
+                                        <label for="taster-obj" class="block text-xs uppercase tracking-wider text-slate-400 mb-1.5">Test Object</label>
+                                        <select id="taster-obj" onchange="updateDensityTaster()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm">
+                                            ${Object.entries(densityObjects).map(([k, v]) => `<option value="${k}" ${state.densityObject === k ? 'selected' : ''}>${v.label} (${v.density} g/cm^3)</option>`).join('')}
+                                        </select>
+                                    </div>
+                                    <div>
+                                        <label for="taster-fluid" class="block text-xs uppercase tracking-wider text-slate-400 mb-1.5">Reference Layer</label>
+                                        <select id="taster-fluid" onchange="updateDensityTaster()" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm">
+                                            ${Object.entries(densityFluids).map(([k, v]) => `<option value="${k}" ${state.densityFluid === k ? 'selected' : ''}>${v.label} (${v.density})</option>`).join('')}
+                                        </select>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <span class="text-xs text-slate-400">Graduated 4-layer column (Oil, Water, Soap, Honey)</span>
+                                    <button type="button" onclick="replayDensityDrop()" class="px-3.5 py-1.5 rounded-xl bg-slate-800 hover:bg-stem-teal hover:text-slate-900 text-stem-teal text-xs font-bold transition-colors cursor-pointer">
+                                        Drop / Reset
+                                    </button>
+                                </div>
+                                <div id="density-taster-svg" class="bg-slate-950/70 rounded-2xl p-4 border border-slate-800">
+                                    ${computeBuoyancySvg()}
+                                </div>
+                            </div>
+
+                            <div class="bg-slate-900 text-white rounded-3xl p-6 sm:p-8 border border-slate-800 shadow-xl space-y-5">
+                                <div class="flex items-center justify-between">
+                                    <h3 class="font-playful text-2xl font-bold text-stem-orange">Magnetic Field Mapper &amp; Rail Launcher</h3>
+                                    <span class="text-xs font-mono text-slate-400">$15.00 KIT</span>
+                                </div>
+                                <div class="flex flex-wrap gap-2">
+                                    <button type="button" data-magnet-mode="dipole" onclick="setMagnetMode('dipole', event)" class="magnet-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.magnetMode === 'dipole' ? 'bg-stem-teal text-slate-900' : 'bg-slate-800 text-slate-300'}">N-S Dipole</button>
+                                    <button type="button" data-magnet-mode="repel" onclick="setMagnetMode('repel', event)" class="magnet-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.magnetMode === 'repel' ? 'bg-stem-orange text-white' : 'bg-slate-800 text-slate-300'}">Repulsion Rail</button>
+                                    <button type="button" data-magnet-mode="dual" onclick="setMagnetMode('dual', event)" class="magnet-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer ${state.magnetMode === 'dual' ? 'bg-stem-orange text-white' : 'bg-slate-800 text-slate-300'}">Dual Array</button>
+                                    <button type="button" onclick="launchTestRing()" class="ml-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-800 hover:bg-stem-orange text-white transition-colors cursor-pointer">Launch Test Ring</button>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+                                    <div class="sm:col-span-7">
+                                        <label for="taster-strength" class="block text-xs uppercase tracking-wider text-slate-400 mb-1">Field Strength (${state.magnetStrength}%)</label>
+                                        <input id="taster-strength" type="range" min="20" max="100" value="${state.magnetStrength}" oninput="setMagnetStrength(this.value)" class="w-full accent-stem-orange cursor-pointer">
+                                    </div>
+                                    <div class="sm:col-span-5 flex flex-wrap gap-2 sm:justify-end pt-3">
+                                        <button type="button" onclick="toggleMagnetLayer('showFilings')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${state.showFilings ? 'border-stem-teal text-stem-teal bg-teal-950/40' : 'border-slate-700 text-slate-400'}">Iron Filings</button>
+                                        <button type="button" onclick="toggleMagnetLayer('showPulse')" class="px-3 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${state.showPulse ? 'border-stem-orange text-stem-orange bg-orange-950/40' : 'border-slate-700 text-slate-400'}">Flux Pulse</button>
+                                    </div>
+                                </div>
+                                <div id="magnet-taster-svg" class="bg-slate-950/70 rounded-2xl p-3 border border-slate-800">
+                                    ${computeMagnetLabSvg()}
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div class="rounded-3xl bg-white border border-slate-200 p-7">
+                                <h3 class="font-playful text-xl font-bold text-slate-900">For Kids</h3>
+                                <p class="text-sm text-slate-600 mt-2">Real reactions, magnetic field lines, floating/sinking towers, and plain-English booklets written by a fellow student.</p>
+                            </div>
+                            <div class="rounded-3xl bg-white border border-slate-200 p-7">
+                                <h3 class="font-playful text-xl font-bold text-slate-900">For Parents &amp; Educators</h3>
+                                <p class="text-sm text-slate-600 mt-2">Affordable $15 kits, clear safety notes, curriculum-aligned concepts, and community outreach support.</p>
+                            </div>
+                        </div>
+
+                        <div class="rounded-3xl bg-slate-900 text-white p-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs font-mono uppercase text-stem-teal">In R&amp;D</p>
+                                <h3 class="font-playful text-2xl font-bold">Gears &amp; Airfoil Kits Coming Soon</h3>
+                                <p class="text-sm text-slate-300 mt-1">Mechanics and aerodynamics prototypes are in development—Optics is not yet released.</p>
+                            </div>
+                            <a href="#/shop" class="bg-stem-orange hover:bg-stem-orangeDark text-white font-bold px-6 py-3.5 rounded-2xl text-sm shrink-0">View Roadmap</a>
+                        </div>
+
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h3 class="font-playful text-2xl font-bold text-slate-900">$15.00 Kits &amp; Upcoming R&amp;D</h3>
+                                <a href="#/shop" class="text-sm font-bold text-stem-orangeDark hover:underline">Full Storefront</a>
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                                ${kitsCatalog.map(kit => `
+                                    <div class="rounded-2xl bg-white border border-slate-200 p-5 flex flex-col justify-between gap-3">
+                                        <div>
+                                            <span class="text-[11px] font-mono uppercase ${kit.status === 'Available Now' ? 'text-stem-tealDark' : 'text-stem-orangeDark'} font-bold">${kit.status}</span>
+                                            <h4 class="font-playful text-lg font-bold text-slate-900 mt-1">${kit.name}</h4>
+                                            <p class="text-xs text-slate-600 mt-1">${kit.outcome}</p>
+                                        </div>
+                                        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                                            <span class="font-bold text-slate-900">$${kit.price.toFixed(2)}</span>
+                                            ${kit.status === 'Available Now'
+                                                ? `<button type="button" onclick="addToCart('${kit.id}', '${kit.name.replace(/'/g, "\\'")}', ${kit.price})" class="text-xs font-bold bg-slate-900 hover:bg-stem-orange text-white px-3 py-1.5 rounded-xl cursor-pointer">Add</button>`
+                                                : `<button type="button" onclick="openNotifyModal('${kit.name.replace(/'/g, "\\'")}')" class="text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-800 px-3 py-1.5 rounded-xl cursor-pointer">Notify</button>`
+                                            }
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            '/books': () => `
+                <section class="py-16 bg-white min-h-[70vh]">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+                        ${renderBooksShowcase()}
+                        <div class="rounded-3xl bg-slate-900 text-white p-7 border border-slate-800 space-y-3">
+                            <span class="text-xs font-mono uppercase text-stem-teal font-bold">Audible Listening Guide</span>
+                            <h2 class="font-playful text-2xl font-bold">How to Pair Audio with the Density Lab</h2>
+                            <p class="text-sm text-slate-300 leading-relaxed">Listen to each chapter once before pouring liquids, pause at the prediction cue to log your mass/volume estimate, and replay the summary recap with your family.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                                <span class="text-xs font-mono uppercase text-stem-orangeDark font-bold">New Release</span>
+                                <h3 class="font-playful text-xl font-bold text-slate-900 mt-1">Density (Book &amp; Audible)</h3>
+                                <p class="text-sm text-slate-600 mt-2">Covers states of matter, Archimedes, mass/volume calculations, and 9-layer density towers.</p>
+                            </div>
+                            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                                <span class="text-xs font-mono uppercase text-stem-tealDark font-bold">In Development</span>
+                                <h3 class="font-playful text-xl font-bold text-slate-900 mt-1">Magnetism Field Guide Book</h3>
+                                <p class="text-sm text-slate-600 mt-2">Expanding our 13-page magnetism booklet into a full illustrated book and audio companion.</p>
+                            </div>
+                            <div class="rounded-3xl border border-slate-200 bg-slate-50 p-6">
+                                <span class="text-xs font-mono uppercase text-slate-500 font-bold">Future Series</span>
+                                <h3 class="font-playful text-xl font-bold text-slate-900 mt-1">Gears &amp; Flight Notes</h3>
+                                <p class="text-sm text-slate-600 mt-2">Planned alongside our upcoming Gears and Airfoil kits to connect classroom robotics with physics.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            '/shop': () => `
+                <section class="py-16 bg-white min-h-[70vh]">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-wider text-stem-orangeDark">Science Kits · $15.00 Each</span>
+                                <h1 class="font-playful text-4xl font-bold text-slate-900 mt-1">Hands-On Kits &amp; R&amp;D Roadmap</h1>
+                            </div>
+                            <button type="button" onclick="openCart()" class="inline-flex items-center gap-2 bg-slate-900 hover:bg-stem-orange text-white font-bold px-5 py-3 rounded-2xl text-sm cursor-pointer">
+                                Open Cart Drawer
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                            ${kitsCatalog.map(kit => {
+                                const isAvailable = kit.status === 'Available Now';
+                                return `
+                                    <article class="rounded-3xl border ${isAvailable ? 'border-slate-200 bg-white' : 'border-dashed border-slate-300 bg-slate-50'} p-7 shadow-sm flex flex-col justify-between gap-6">
+                                        <div>
+                                            <div class="flex items-center justify-between gap-3 mb-4">
+                                                <span class="px-3 py-1 rounded-full text-xs font-bold ${isAvailable ? 'bg-teal-50 text-stem-tealDark' : 'bg-orange-50 text-stem-orangeDark'}">${kit.status}</span>
+                                                <span class="font-bold text-2xl text-slate-900">$${kit.price.toFixed(2)}</span>
+                                            </div>
+                                            <div class="rounded-2xl bg-slate-900 p-5 flex items-center justify-center mb-5">
+                                                ${diagrams[kit.diagram] || diagrams.gears}
+                                            </div>
+                                            <h2 class="font-playful text-2xl font-bold text-slate-900">${kit.name}</h2>
+                                            <p class="text-sm text-slate-600 mt-2 leading-relaxed">${kit.summary}</p>
+                                            <p class="text-xs text-slate-500 mt-3 font-medium">${kit.outcome}</p>
+                                        </div>
+                                        ${isAvailable
+                                            ? `<button type="button" onclick="addToCart('${kit.id}', '${kit.name.replace(/'/g, "\\'")}', ${kit.price})" class="w-full bg-stem-orange hover:bg-stem-orangeDark text-white font-bold py-3.5 rounded-2xl btn-orange-glow cursor-pointer">Add to Cart — $${kit.price.toFixed(2)}</button>`
+                                            : `<button type="button" onclick="openNotifyModal('${kit.name.replace(/'/g, "\\'")}')" class="w-full bg-slate-900 hover:bg-stem-tealDark hover:text-white text-stem-teal font-bold py-3.5 rounded-2xl transition-colors cursor-pointer">Notify Me When Released</button>`
+                                        }
+                                    </article>
+                                `;
+                            }).join('')}
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            '/booklets': () => {
+                const activeBooklet = bookletsData[state.booklet] || bookletsData.density;
+                const activeChapter = activeBooklet.chapters[state.bookletChapter] || activeBooklet.chapters[0];
+                return `
+                    <section class="py-16 bg-stem-slateBg min-h-[70vh]">
+                        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                            <div class="flex flex-wrap items-center justify-between gap-4">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-stem-tealDark">Interactive Concept Readers</span>
+                                    <h1 class="font-playful text-4xl font-bold text-slate-900 mt-1">${activeBooklet.title}</h1>
+                                    <p class="text-sm text-slate-600">${activeBooklet.subtitle}</p>
+                                </div>
+                                <div class="flex gap-2">
+                                    <button type="button" onclick="selectBooklet('density')" class="px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer ${state.booklet === 'density' ? 'bg-stem-orange text-white' : 'bg-white text-slate-700 border border-slate-200'}">Density Booklet</button>
+                                    <button type="button" onclick="selectBooklet('magnetism')" class="px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer ${state.booklet === 'magnetism' ? 'bg-stem-orange text-white' : 'bg-white text-slate-700 border border-slate-200'}">Magnetism Booklet</button>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200 text-amber-950 text-xs font-medium">
+                                <strong>Safety Disclaimer:</strong> ${activeBooklet.disclaimer}
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+                                <div class="lg:col-span-4 space-y-2">
+                                    ${activeBooklet.chapters.map((ch, idx) => `
+                                        <button type="button" onclick="selectChapter(${idx})" class="w-full text-left px-4 py-3.5 rounded-2xl border transition-colors cursor-pointer flex items-center gap-3 ${idx === state.bookletChapter ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-stem-teal'}">
+                                            <span class="font-mono text-xs font-bold ${idx === state.bookletChapter ? 'text-stem-teal' : 'text-stem-orangeDark'}">${ch.code}</span>
+                                            <span class="font-semibold text-sm">${ch.title}</span>
+                                        </button>
+                                    `).join('')}
+                                </div>
+                                <div class="lg:col-span-8 bg-white rounded-3xl border border-slate-200 p-7 sm:p-9 shadow-sm space-y-6">
+                                    <div class="rounded-2xl bg-slate-50 border border-slate-100 p-4">
+                                        ${diagrams[activeBooklet.diagramKey]}
+                                    </div>
+                                    <div>
+                                        <span class="font-mono text-xs font-bold text-stem-orangeDark">CHAPTER ${activeChapter.code}</span>
+                                        <h2 class="font-playful text-2xl font-bold text-slate-900 mt-1">${activeChapter.title}</h2>
+                                        <p class="text-slate-600 mt-2 leading-relaxed">${activeChapter.summary}</p>
+                                    </div>
+                                    <ul class="space-y-2 text-sm text-slate-700 list-disc pl-5">
+                                        ${activeChapter.bullets.map(b => `<li>${b}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                `;
+            },
+
+            '/outreach': () => `
+                <section class="py-16 bg-stem-slateBg min-h-[70vh]">
+                    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                        <div class="text-center max-w-2xl mx-auto">
+                            <span class="inline-block px-4 py-1 rounded-full bg-orange-50 text-stem-orangeDark font-bold text-xs uppercase tracking-wider mb-3">Outreach Hub</span>
+                            <h1 class="font-playful text-4xl font-bold text-slate-900">School Workshops, Libraries &amp; Kits</h1>
+                            <p class="mt-3 text-slate-600">Inquiries route directly to <strong class="text-slate-900">avyayrsharma@gmail.com</strong> with a pre-filled email draft.</p>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+                            <div class="rounded-3xl bg-white border border-slate-200 p-6">
+                                <span class="text-xs font-mono uppercase text-stem-orangeDark font-bold">Grades 3-8</span>
+                                <h2 class="font-playful text-xl font-bold text-slate-900 mt-1">Classroom Demos</h2>
+                                <p class="text-sm text-slate-600 mt-2">30-45 minute stations covering magnetic flux mapping and layered buoyancy towers.</p>
+                            </div>
+                            <div class="rounded-3xl bg-white border border-slate-200 p-6">
+                                <span class="text-xs font-mono uppercase text-stem-tealDark font-bold">Community</span>
+                                <h2 class="font-playful text-xl font-bold text-slate-900 mt-1">Library &amp; Fair Tables</h2>
+                                <p class="text-sm text-slate-600 mt-2">Booth-style STEM showcases modeled after our Waltham Business Fair setup.</p>
+                            </div>
+                            <div class="rounded-3xl bg-white border border-slate-200 p-6">
+                                <span class="text-xs font-mono uppercase text-slate-700 font-bold">$15 / Kit</span>
+                                <h2 class="font-playful text-xl font-bold text-slate-900 mt-1">Bulk Kit Packs</h2>
+                                <p class="text-sm text-slate-600 mt-2">Take-home Magnetism and Density kits paired with free digital booklets.</p>
+                            </div>
+                        </div>
+                        <div class="max-w-3xl mx-auto bg-white rounded-3xl p-8 sm:p-10 shadow-lg border border-slate-200">
+                            <form id="outreach-form" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="outreach-name" class="block text-sm font-semibold text-slate-700 mb-1.5">Your Name</label>
+                                        <input type="text" id="outreach-name" required placeholder="Alex Rivera" class="w-full px-4 py-3 rounded-xl border border-slate-200">
+                                    </div>
+                                    <div>
+                                        <label for="outreach-org" class="block text-sm font-semibold text-slate-700 mb-1.5">School / Organization</label>
+                                        <input type="text" id="outreach-org" required placeholder="Oakwood Elementary" class="w-full px-4 py-3 rounded-xl border border-slate-200">
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div>
+                                        <label for="outreach-email" class="block text-sm font-semibold text-slate-700 mb-1.5">Reply Email</label>
+                                        <input type="email" id="outreach-email" required placeholder="alex@school.edu" class="w-full px-4 py-3 rounded-xl border border-slate-200">
+                                    </div>
+                                    <div>
+                                        <label for="outreach-type" class="block text-sm font-semibold text-slate-700 mb-1.5">Program Type</label>
+                                        <select id="outreach-type" class="w-full px-4 py-3 rounded-xl border border-slate-200 bg-white">
+                                            <option>School Workshop</option>
+                                            <option>Library / Community Fair</option>
+                                            <option>Bulk Classroom Kits ($15/kit)</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                <div>
+                                    <label for="outreach-msg" class="block text-sm font-semibold text-slate-700 mb-1.5">Event Details</label>
+                                    <textarea id="outreach-msg" rows="4" required placeholder="Dates, grades, and student count..." class="w-full px-4 py-3 rounded-xl border border-slate-200 resize-none"></textarea>
+                                </div>
+                                <button type="submit" class="w-full bg-stem-orange hover:bg-stem-orangeDark text-white font-bold py-4 rounded-2xl btn-orange-glow cursor-pointer">
+                                    Send to avyayrsharma@gmail.com
+                                </button>
+                                <button type="button" onclick="copyOutreachDraft()" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-2xl text-sm cursor-pointer">
+                                    Copy Inquiry Draft to Clipboard
+                                </button>
+                            </form>
+                            <div class="mt-6 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1">
+                                <p class="font-bold text-slate-800 uppercase tracking-wider">Outreach Checklist</p>
+                                <p>1. Confirm grade band &amp; headcount · 2. Verify table/water access for Density labs · 3. Note magnet-safe storage rules.</p>
+                            </div>
+                            <div id="outreach-success" class="hidden mt-6 p-5 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-sm space-y-2">
+                                <p class="font-bold text-base">Email Draft Prepared for avyayrsharma@gmail.com</p>
+                                <p id="outreach-mailto-preview" class="font-mono text-xs break-all"></p>
+                                <a id="outreach-mailto-link" href="mailto:avyayrsharma@gmail.com" class="inline-block font-bold text-stem-tealDark underline">Open Email Client Again</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            '/founder': () => `
+                <section class="py-16 bg-stem-slateBg min-h-[70vh]">
+                    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+                        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-slate-900 text-white rounded-[2.5rem] p-8 sm:p-12 shadow-xl">
+                            <div class="lg:col-span-7 space-y-4">
+                                <span class="inline-block px-4 py-1 rounded-full bg-stem-orange/20 text-stem-orange font-bold text-xs uppercase tracking-wider">About Me · Founder</span>
+                                <h1 class="font-playful text-4xl sm:text-5xl font-bold">Avyay Sharma (Avy)</h1>
+                                <p class="text-slate-300 leading-relaxed">
+                                    Sixth-grade science enthusiast, author of the Density book and booklets, and founder of <strong>The STEM Works</strong>.
+                                </p>
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+                                    <div class="p-4 rounded-2xl bg-slate-800 border border-stem-teal/40">
+                                        <p class="text-xs font-mono uppercase text-stem-teal">Waltham Business Fair</p>
+                                        <p class="font-playful text-lg font-bold text-white mt-1">Overall Winner</p>
+                                    </div>
+                                    <div class="p-4 rounded-2xl bg-slate-800 border border-stem-orange/40">
+                                        <p class="text-xs font-mono uppercase text-stem-orange">Waltham Business Fair</p>
+                                        <p class="font-playful text-lg font-bold text-white mt-1">Highest Business Potential</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="lg:col-span-5 bg-slate-800 border border-slate-700 rounded-3xl p-6 space-y-4">
+                                <h2 class="font-playful text-xl font-bold text-stem-teal">Qualifications &amp; Activities</h2>
+                                <ul class="space-y-2.5 text-sm text-slate-300">
+                                    <li>FTC Robotics builder &amp; FLL Nationals captaincy</li>
+                                    <li>3D printing custom STEM hardware &amp; models</li>
+                                    <li>Competitive speech &amp; debate; APYS Boston Chapter President</li>
+                                    <li>Direct contact: avyayrsharma@gmail.com · 508-492-8100</li>
+                                </ul>
+                                <a href="#/about" class="inline-block text-sm font-bold text-stem-orange hover:underline">Read the Mission Page</a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `,
+
+            '/about': () => `
+                <section class="py-16 bg-white min-h-[70vh]">
+                    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+                        <div class="bg-slate-900 text-white rounded-[2.5rem] p-8 sm:p-12 shadow-xl space-y-6">
+                            <span class="inline-block px-4 py-1 rounded-full bg-stem-teal/20 text-stem-teal font-bold text-xs uppercase tracking-wider">Mission &amp; Brand</span>
+                            <h1 class="font-playful text-4xl sm:text-5xl font-bold">Why The STEM Works Exists</h1>
+                            <p class="text-slate-300 text-lg leading-relaxed">
+                                Science should be affordable ($15 kits), readable (free booklets &amp; books), and accessible through local outreach—never locked behind intimidating jargon.
+                            </p>
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
+                                <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700">
+                                    <p class="font-bold text-stem-teal">Pedagogy</p>
+                                    <p class="text-slate-300 mt-1">Predict, test, measure, and explain with real models before memorizing formulas.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700">
+                                    <p class="font-bold text-stem-orange">Safety Standards</p>
+                                    <p class="text-slate-300 mt-1">Adult supervision notes, electronics warnings for magnets, and clear lab checklists.</p>
+                                </div>
+                                <div class="p-4 rounded-2xl bg-slate-800 border border-slate-700">
+                                    <p class="font-bold text-white">Community Impact</p>
+                                    <p class="text-slate-300 mt-1">Student-led workshops for schools, libraries, and families across Massachusetts.</p>
+                                </div>
+                            </div>
+                            <div class="pt-2">
+                                ${renderAwardsStrip()}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            `
+        };
+
+        function buildOutreachMailto() {
+            const name = (document.getElementById('outreach-name')?.value || '').trim();
+            const org = (document.getElementById('outreach-org')?.value || '').trim();
+            const replyEmail = (document.getElementById('outreach-email')?.value || '').trim();
+            const type = document.getElementById('outreach-type')?.value || 'School Workshop';
+            const msg = (document.getElementById('outreach-msg')?.value || '').trim();
+            const subjectText = `STEM Works Outreach: ${type} — ${org || 'Inquiry'}`;
+            const bodyText = `Name: ${name}\nOrganization: ${org}\nReply Email: ${replyEmail}\nProgram: ${type}\n\nDetails:\n${msg}`;
+            return {
+                subjectText,
+                bodyText,
+                mailtoUrl: `mailto:avyayrsharma@gmail.com?subject=${encodeURIComponent(subjectText)}&body=${encodeURIComponent(bodyText)}`
+            };
+        }
+
+        function copyOutreachDraft() {
+            const draft = buildOutreachMailto();
+            const text = `To: avyayrsharma@gmail.com\nSubject: ${draft.subjectText}\n\n${draft.bodyText}`;
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+                document.execCommand('copy');
+                showToast('Outreach draft copied to clipboard');
+            } catch (_) {
+                showToast('Could not copy automatically');
+            }
+            document.body.removeChild(ta);
+        }
+
+        function parseHashRoute() {
+            const raw = window.location.hash.replace(/^#/, '') || '/';
+            return pages[raw] ? raw : '/';
+        }
+
+        function updateDensityTaster() {
+            const objSelect = document.getElementById('taster-obj');
+            const fluidSelect = document.getElementById('taster-fluid');
+            if (objSelect) state.densityObject = objSelect.value;
+            if (fluidSelect) state.densityFluid = fluidSelect.value;
+            state.densityDropNonce += 1;
+            const svgBox = document.getElementById('density-taster-svg');
+            if (svgBox) svgBox.innerHTML = computeBuoyancySvg();
+        }
+
+        function replayDensityDrop() {
+            state.densityDropNonce += 1;
+            const svgBox = document.getElementById('density-taster-svg');
+            if (!svgBox) return;
+            svgBox.innerHTML = computeBuoyancySvg();
+            const group = svgBox.querySelector('[data-drop-nonce]');
+            if (group) {
+                const prevTransition = group.style.transition;
+                group.style.transition = 'none';
+                group.style.transform = 'translateY(12px)';
+                void group.offsetHeight;
+                group.style.transition = prevTransition;
+                updateDensityTaster();
+            }
+        }
+
+        function setMagnetMode(mode, event) {
+            if (event && typeof event.preventDefault === 'function') {
+                event.preventDefault();
+            }
+            state.magnetMode = mode;
+            if (mode === 'repel') {
+                state.ringLaunchNonce += 1;
+            }
+            syncMagnetTasterUI();
+        }
+
+        function setMagnetStrength(strength) {
+            state.magnetStrength = Math.max(20, Math.min(100, Number(strength)));
+            const label = document.querySelector('label[for="taster-strength"]');
+            if (label) label.textContent = `Field Strength (${state.magnetStrength}%)`;
+            syncMagnetTasterUI();
+        }
+
+        function toggleMagnetLayer(key) {
+            state[key] = !state[key];
+            syncMagnetTasterUI();
+        }
+
+        function launchTestRing() {
+            state.magnetMode = 'repel';
+            state.ringLaunchNonce += 1;
+            syncMagnetTasterUI();
+            showToast('Launched test ring over N-N repulsion rail');
+        }
+
+        function handleMagnetPointer(event) {
+            const svg = document.getElementById('magnet-mapper-svg');
+            if (!svg) return;
+            const rect = svg.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = ((event.clientX - rect.left) / rect.width) * 360;
+            const y = ((event.clientY - rect.top) / rect.height) * 218;
+            state.probe = {
+                x: Math.max(24, Math.min(336, x)),
+                y: Math.max(22, Math.min(196, y))
+            };
+            syncMagnetTasterUI();
+        }
+
+        function syncMagnetTasterUI() {
+            const svgBox = document.getElementById('magnet-taster-svg');
+            if (svgBox) svgBox.innerHTML = computeMagnetLabSvg();
+
+            document.querySelectorAll('.magnet-mode-btn').forEach(btn => {
+                const mode = btn.getAttribute('data-magnet-mode');
+                const isActive = mode === state.magnetMode;
+                btn.className = 'magnet-mode-btn px-3.5 py-2 rounded-xl text-xs font-bold cursor-pointer transition-colors ' + (
+                    isActive
+                        ? (mode === 'dipole' ? 'bg-stem-teal text-slate-900' : 'bg-stem-orange text-white')
+                        : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                );
+            });
+        }
+
+        function updateActiveNav(route) {
+            document.querySelectorAll('[data-route]').forEach(el => {
+                const isMatch = el.getAttribute('data-route') === route;
+                el.classList.toggle('is-active', isMatch && el.classList.contains('nav-link'));
+                el.classList.toggle('bg-orange-50', isMatch && el.classList.contains('mobile-link'));
+                el.classList.toggle('text-stem-orange', isMatch && el.classList.contains('mobile-link'));
+            });
+        }
+
+        function renderRoute() {
+            state.route = parseHashRoute();
+            const appView = document.getElementById('app-view');
+            appView.innerHTML = pages[state.route]();
+            updateActiveNav(state.route);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            bindPageEvents();
+        }
+
+        function selectBooklet(key) {
+            state.booklet = key;
+            state.bookletChapter = 0;
+            renderRoute();
+        }
+
+        function selectChapter(index) {
+            state.bookletChapter = index;
+            renderRoute();
+        }
+
+        function bindPageEvents() {
+            const outreachForm = document.getElementById('outreach-form');
+            const outreachSuccess = document.getElementById('outreach-success');
+            if (outreachForm && outreachSuccess) {
+                outreachForm.addEventListener('submit', (e) => {
+                    e.preventDefault();
+                    const draft = buildOutreachMailto();
+                    const preview = document.getElementById('outreach-mailto-preview');
+                    const link = document.getElementById('outreach-mailto-link');
+                    if (preview) preview.textContent = `To: avyayrsharma@gmail.com | Subject: ${draft.subjectText}`;
+                    if (link) link.href = draft.mailtoUrl;
+                    outreachSuccess.classList.remove('hidden');
+                    window.location.href = draft.mailtoUrl;
+                    showToast('Opening email draft to avyayrsharma@gmail.com');
+                });
+            }
+        }
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+        });
+        document.querySelectorAll('.mobile-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            });
+        });
+
+        // Toast Helper
+        const toastEl = document.getElementById('toast');
+        const toastMsgEl = document.getElementById('toast-msg');
+        let toastTimer;
+        function showToast(message) {
+            toastMsgEl.textContent = message;
+            toastEl.classList.remove('opacity-0', 'pointer-events-none');
+            toastEl.classList.add('opacity-100');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toastEl.classList.add('opacity-0', 'pointer-events-none');
+                toastEl.classList.remove('opacity-100');
+            }, 2600);
+        }
+
+        // Cart Controls
+        const cartDrawer = document.getElementById('cart-drawer');
+        const cartBackdrop = document.getElementById('cart-backdrop');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartCountBadge = document.getElementById('cart-count-badge');
+        const cartSubtotalEl = document.getElementById('cart-subtotal');
+        const checkoutBanner = document.getElementById('checkout-banner');
+
+        const cartIcons = {
+            magnetism: `<svg class="w-7 h-7" viewBox="0 0 64 64" fill="none"><path d="M16 14H28V36C28 39 30 41 32 41C34 41 36 39 36 36V14H48V36C48 45 41 52 32 52C23 52 16 45 16 36V14Z" fill="#FF8C42"/><rect x="16" y="14" width="12" height="9" fill="#E2E8F0"/><rect x="36" y="14" width="12" height="9" fill="#E2E8F0"/></svg>`,
+            density: `<svg class="w-7 h-7" viewBox="0 0 64 64" fill="none"><rect x="20" y="12" width="24" height="40" rx="3" stroke="#0F172A" stroke-width="2.5"/><rect x="21.5" y="39" width="21" height="11.5" fill="#FF8C42"/><rect x="21.5" y="29" width="21" height="10" fill="#56E3D6"/><rect x="21.5" y="21" width="21" height="8" fill="#38BDF8" fill-opacity="0.6"/></svg>`
+        };
+
+        function openCart() {
+            cartBackdrop.classList.remove('hidden');
+            cartDrawer.classList.remove('translate-x-full');
+        }
+        function closeCart() {
+            cartBackdrop.classList.add('hidden');
+            cartDrawer.classList.add('translate-x-full');
+        }
+        document.getElementById('open-cart-btn').addEventListener('click', openCart);
+        document.getElementById('close-cart-btn').addEventListener('click', closeCart);
+        cartBackdrop.addEventListener('click', closeCart);
+
+        function addToCart(id, name, price) {
+            const existing = state.cart.find(item => item.id === id);
+            if (existing) {
+                existing.qty += 1;
+            } else {
+                state.cart.push({ id, name, price, qty: 1 });
+            }
+            checkoutBanner.classList.add('hidden');
+            renderCart();
+            showToast(`${name} ($${price.toFixed(2)}) added to cart`);
+        }
+
+        function updateQty(id, delta) {
+            const item = state.cart.find(i => i.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) {
+                state.cart = state.cart.filter(i => i.id !== id);
+            }
+            renderCart();
+        }
+
+        function removeItem(id) {
+            state.cart = state.cart.filter(i => i.id !== id);
+            renderCart();
+        }
+
+        function renderCart() {
+            const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCountBadge.textContent = totalItems;
+            cartSubtotalEl.textContent = `$${subtotal.toFixed(2)}`;
+            saveCart();
+
+            if (state.cart.length === 0) {
+                cartItemsContainer.innerHTML = `
+                    <div class="text-center py-12 text-slate-500">
+                        <p class="font-semibold text-slate-700">Your cart is empty</p>
+                        <p class="text-xs mt-1">Add the $15.00 Magnetism Explorer Kit or Density Discovery Lab to begin.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItemsContainer.innerHTML = state.cart.map(item => `
+                <div class="flex items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50 border border-slate-200">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-12 h-12 rounded-xl bg-white border border-slate-200 flex items-center justify-center shrink-0">
+                            ${cartIcons[item.id] || cartIcons.density}
+                        </div>
+                        <div class="min-w-0">
+                            <p class="font-bold text-sm text-slate-900 truncate">${item.name}</p>
+                            <p class="text-xs text-slate-500">$${item.price.toFixed(2)} each</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <button type="button" onclick="updateQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-sm cursor-pointer">-</button>
+                        <span class="w-5 text-center text-sm font-bold">${item.qty}</span>
+                        <button type="button" onclick="updateQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-200 font-bold text-sm cursor-pointer">+</button>
+                        <button type="button" onclick="removeItem('${item.id}')" class="ml-1 text-xs text-slate-400 hover:text-rose-600 font-semibold cursor-pointer">Remove</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Checkout Modal Controls
+        const checkoutModal = document.getElementById('checkout-modal');
+        const checkoutSummary = document.getElementById('checkout-summary');
+        const checkoutForm = document.getElementById('checkout-form');
+        const checkoutReceipt = document.getElementById('checkout-receipt');
+
+        function openCheckoutModal() {
+            if (state.cart.length === 0) {
+                checkoutBanner.classList.remove('hidden');
+                return;
+            }
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            checkoutSummary.innerHTML = state.cart.map(i =>
+                `<div class="flex justify-between"><span>${i.name} x${i.qty}</span><span class="font-bold">$${(i.price * i.qty).toFixed(2)}</span></div>`
+            ).join('') + `<div class="pt-2 mt-2 border-t border-slate-200 flex justify-between font-bold text-slate-900"><span>Total</span><span>$${subtotal.toFixed(2)}</span></div>`;
+            checkoutForm.classList.remove('hidden');
+            checkoutReceipt.classList.add('hidden');
+            closeCart();
+            checkoutModal.classList.remove('hidden');
+            checkoutModal.classList.add('flex');
+        }
+
+        function closeCheckoutModal() {
+            checkoutModal.classList.add('hidden');
+            checkoutModal.classList.remove('flex');
+        }
+
+        document.getElementById('checkout-btn').addEventListener('click', openCheckoutModal);
+        document.getElementById('close-checkout-btn').addEventListener('click', closeCheckoutModal);
+        checkoutModal.addEventListener('click', (e) => {
+            if (e.target === checkoutModal) closeCheckoutModal();
+        });
+
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const buyer = document.getElementById('co-name').value.trim();
+            const email = document.getElementById('co-email').value.trim();
+            const delivery = document.getElementById('co-delivery').value;
+            const total = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            const orderId = `TSW-${Date.now().toString().slice(-6)}`;
+
+            state.cart = [];
+            renderCart();
+            checkoutForm.classList.add('hidden');
+            checkoutReceipt.innerHTML = `
+                <p class="font-bold text-base">Order Confirmed — ${orderId}</p>
+                <p>Thank you, <strong>${buyer}</strong>. Receipt details prepared for <strong>${email}</strong> (${delivery}).</p>
+                <p class="font-mono text-xs">Total: $${total.toFixed(2)}</p>
+            `;
+            checkoutReceipt.classList.remove('hidden');
+            showToast(`Order ${orderId} confirmed`);
+        });
+
+        // Notify Modal Controls
+        const notifyModal = document.getElementById('notify-modal');
+        const notifyKitName = document.getElementById('notify-kit-name');
+        const notifyForm = document.getElementById('notify-form');
+        const notifySuccess = document.getElementById('notify-success');
+
+        function openNotifyModal(kitName) {
+            if (!notifyModal) return;
+            notifyKitName.textContent = kitName;
+            notifyForm.classList.remove('hidden');
+            notifySuccess.classList.add('hidden');
+            notifyForm.reset();
+            notifyModal.classList.remove('hidden');
+            notifyModal.classList.add('flex');
+        }
+        function closeNotifyModal() {
+            if (!notifyModal) return;
+            notifyModal.classList.add('hidden');
+            notifyModal.classList.remove('flex');
+        }
+        notifyForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            notifyForm.classList.add('hidden');
+            notifySuccess.classList.remove('hidden');
+            setTimeout(closeNotifyModal, 2000);
+        });
+        notifyModal.addEventListener('click', (e) => {
+            if (e.target === notifyModal) closeNotifyModal();
+        });
+
+        // Initialize Hash Routing & Browser History Support
+        window.addEventListener('hashchange', () => {
+            try { renderRoute(); } catch (err) { console.error(err); }
+        });
+        function bootApp() {
+            try {
+                if (!window.location.hash) {
+                    window.location.replace('#/');
+                }
+                renderCart();
+                renderRoute();
+            } catch (err) {
+                console.error('Boot error:', err);
+                const appView = document.getElementById('app-view');
+                if (appView) {
+                    appView.innerHTML = `<div class="max-w-2xl mx-auto my-16 p-8 rounded-3xl bg-slate-900 text-white"><h1 class="font-playful text-2xl font-bold text-stem-orange">The STEM Works</h1><p class="text-sm text-slate-300 mt-2">Display recovery mode active. Refresh or visit <a href="#/" class="text-stem-teal underline">#/</a>.</p></div>`;
+                }
+            }
+        }
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', bootApp);
+        } else {
+            bootApp();
+        }
+    </script>
+</body>
+</html>
